@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Market Quest | 小白美股互动自学站</title>
+    <meta
+      name="description"
+      content="给美股小白的互动自学网站：任务关卡、XP、徽章、虚拟账户、订单实验室、情景决策和信息库。"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <aside class="side-panel" aria-label="学习导航">
+        <a class="brand" href="#top" aria-label="回到首页">
+          <span class="brand-mark">MQ</span>
+          <span>
+            <strong>Market Quest</strong>
+            <small>小白美股训练场</small>
+          </span>
+        </a>
+
+        <section class="player-card" aria-live="polite">
+          <div class="player-top">
+            <span>当前等级</span>
+            <strong id="playerLevel">Lv.1</strong>
+          </div>
+          <div class="xp-track" aria-label="经验值进度">
+            <span id="xpProgress"></span>
+          </div>
+          <p id="xpCopy">0 / 100 XP</p>
+        </section>
+
+        <nav class="side-nav" aria-label="页面分区">
+          <a href="#benchmarks">成熟模仿</a>
+          <a href="#quests">任务地图</a>
+          <a href="#dojo">互动训练</a>
+          <a href="#flashcards">闪卡速记</a>
+          <a href="#simulator">交易沙盘</a>
+          <a href="#library">信息库</a>
+          <a href="#checklist">开户检查</a>
+        </nav>
+
+        <section class="badge-stack" aria-label="徽章墙">
+          <div class="panel-label">徽章墙</div>
+          <div id="badgeWall"></div>
+          <button class="text-button" id="resetGame" type="button">重置游戏进度</button>
+        </section>
+      </aside>
+
+      <main class="main-stage" id="top">
+        <header class="hero" aria-labelledby="pageTitle">
+          <div class="hero-copy">
+            <p class="eyebrow">Game-based self study</p>
+            <h1 id="pageTitle">像闯关一样学懂美股。</h1>
+            <p class="lead">
+              参考成熟股票模拟器和投资教育站的设计，把虚拟资金、任务闯关、订单票据、术语训练和风险复盘放到同一个练习场。本站只做科普训练，不荐股，不提供投资建议。
+            </p>
+            <div class="hero-actions">
+              <a class="primary-link" href="#quests">开始闯关</a>
+              <a class="secondary-link" href="#dojo">先玩情景题</a>
+            </div>
+          </div>
+
+          <section class="mission-console" aria-label="今日任务面板">
+            <img
+              src="assets/market-learning.png"
+              alt="市场学习桌面插图"
+            />
+            <div class="console-strip">
+              <span>今日目标</span>
+              <strong id="dailyGoal">完成 1 个任务 + 1 道情景题</strong>
+            </div>
+            <div class="console-stats">
+              <span><strong id="completedQuestCount">0</strong> 任务</span>
+              <span><strong id="scenarioWinCount">0</strong> 决策</span>
+              <span><strong id="knownFlashCount">0</strong> 闪卡</span>
+              <span><strong id="paperTradeCount">0</strong> 模拟</span>
+            </div>
+          </section>
+        </header>
+
+        <section class="section benchmark-section" id="benchmarks" aria-labelledby="benchmarkTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Benchmark Remix</p>
+              <h2 id="benchmarkTitle">成熟产品怎么设计，我们怎么模仿</h2>
+            </div>
+            <p>借鉴的是学习机制和信息架构，不复制品牌、文案或界面。重点是让小白先模拟、再复盘、最后才考虑真实开户。</p>
+          </div>
+          <div class="pattern-grid" id="benchmarkGrid"></div>
+        </section>
+
+        <section class="section" id="quests" aria-labelledby="questsTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Quest Map</p>
+              <h2 id="questsTitle">小白任务地图</h2>
+            </div>
+            <p>每个任务都很短。点开后完成一个动作，就会解锁 XP 和徽章。</p>
+          </div>
+          <div class="quest-grid" id="questGrid"></div>
+        </section>
+
+        <section class="section split-section" id="dojo" aria-labelledby="dojoTitle">
+          <div class="section-head compact">
+            <div>
+              <p class="section-kicker">Decision Dojo</p>
+              <h2 id="dojoTitle">情景决策训练</h2>
+            </div>
+            <p>用小场景练习判断，不碰真实交易。</p>
+          </div>
+          <div class="dojo-layout">
+            <article class="scenario-card" id="scenarioCard"></article>
+            <aside class="coach-card">
+              <div class="panel-label">教练提示</div>
+              <h3 id="coachTitle">先读场景，再选动作</h3>
+              <p id="coachCopy">选项没有收益承诺，重点是理解风险和成本。</p>
+              <button class="secondary-button" id="nextScenario" type="button">换一个场景</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="flashcards" aria-labelledby="flashTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Flashcard Sprint</p>
+              <h2 id="flashTitle">术语闪卡速记</h2>
+            </div>
+            <p>翻卡片、标记已掌握。适合睡前 3 分钟刷一轮。</p>
+          </div>
+          <div class="flash-layout">
+            <button class="icon-button" id="prevFlash" type="button" aria-label="上一张闪卡">‹</button>
+            <article class="flash-card" id="flashCard" tabindex="0" role="button" aria-label="翻开当前闪卡"></article>
+            <button class="icon-button" id="nextFlash" type="button" aria-label="下一张闪卡">›</button>
+          </div>
+          <div class="flash-actions">
+            <button class="secondary-button" id="flipFlash" type="button">翻开解释</button>
+            <button class="primary-button" id="knowFlash" type="button">我掌握了</button>
+          </div>
+        </section>
+
+        <section class="section lab-section" id="simulator" aria-labelledby="simTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Sandbox</p>
+              <h2 id="simTitle">交易沙盘</h2>
+            </div>
+            <p>调参数，看系统如何解释风险。这里不连接真实行情，也不推荐任何标的。</p>
+          </div>
+          <div class="lab-grid">
+            <article class="lab-card market-card">
+              <div class="lab-card-head">
+                <div>
+                  <h3>虚拟市场看板</h3>
+                  <p>模拟标的，不连接真实行情。用来练观察波动、类别和风险标签。</p>
+                </div>
+                <span class="pill green">100K 练习金</span>
+              </div>
+              <div class="market-table" id="marketTable"></div>
+            </article>
+
+            <article class="lab-card trade-ticket-card">
+              <h3>下单票据</h3>
+              <div class="trade-side" id="tradeSide">
+                <button class="is-active" type="button" data-side="buy">买入</button>
+                <button type="button" data-side="sell">卖出</button>
+              </div>
+              <label class="field">
+                <span>模拟标的</span>
+                <select id="tradeSymbol"></select>
+              </label>
+              <label class="field">
+                <span>数量</span>
+                <input id="tradeQty" type="number" value="5" min="1" step="1" />
+              </label>
+              <div class="result-box" id="tradePreview"></div>
+              <button class="primary-button" id="executeTrade" type="button">执行纸上交易</button>
+            </article>
+
+            <article class="lab-card portfolio-card">
+              <h3>虚拟组合</h3>
+              <div class="portfolio-summary" id="portfolioSummary"></div>
+              <div class="portfolio-table" id="portfolioTable"></div>
+              <div class="trade-log" id="tradeLog"></div>
+            </article>
+
+            <article class="lab-card">
+              <h3>订单实验室</h3>
+              <div class="segmented" id="orderType">
+                <button class="is-active" type="button" data-order="market">市价单</button>
+                <button type="button" data-order="limit">限价单</button>
+                <button type="button" data-order="stop">止损单</button>
+              </div>
+              <label class="field">
+                <span>当前参考价</span>
+                <input id="currentPrice" type="number" value="100" min="1" step="1" />
+              </label>
+              <label class="field">
+                <span>你的触发/限价</span>
+                <input id="targetPrice" type="number" value="98" min="1" step="1" />
+              </label>
+              <label class="field">
+                <span>盘前/盘后价差感</span>
+                <input id="spreadLevel" type="range" min="1" max="5" value="2" />
+              </label>
+              <div class="result-box" id="orderResult"></div>
+            </article>
+
+            <article class="lab-card">
+              <h3>纸上组合沙盘</h3>
+              <label class="field">
+                <span>现金比例</span>
+                <input id="cashAlloc" type="range" min="0" max="100" value="40" />
+              </label>
+              <label class="field">
+                <span>宽基 ETF 比例</span>
+                <input id="etfAlloc" type="range" min="0" max="100" value="45" />
+              </label>
+              <label class="field">
+                <span>单一个股比例</span>
+                <input id="stockAlloc" type="range" min="0" max="100" value="15" />
+              </label>
+              <div class="allocation-bars" id="allocationBars"></div>
+              <div class="result-box" id="portfolioResult"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="library" aria-labelledby="libraryTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Library</p>
+              <h2 id="libraryTitle">信息库</h2>
+            </div>
+            <p>官方和监管来源整理成小白能读的卡片。搜索会同时筛选资料和术语。</p>
+          </div>
+          <label class="search-box compact-search" for="globalSearch">
+            <span>搜索</span>
+            <input
+              id="globalSearch"
+              type="search"
+              placeholder="输入 ETF、限价单、Schwab、W-8BEN、SIPC..."
+              autocomplete="off"
+            />
+          </label>
+          <div class="filter-bar" id="libraryFilterBar" aria-label="筛选信息库"></div>
+          <div class="library-grid" id="libraryGrid"></div>
+          <div class="terms-strip" id="termsStrip"></div>
+        </section>
+
+        <section class="section" id="checklist" aria-labelledby="checkTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Readiness</p>
+              <h2 id="checkTitle">开户前通关检查</h2>
+            </div>
+            <p>不是投资许可，只是帮你确认哪些基础还没补。</p>
+          </div>
+          <div class="check-layout">
+            <article class="readiness-card">
+              <span id="readyScore">0%</span>
+              <strong id="readyTitle">先完成训练</strong>
+              <p id="readyCopy">完成任务、情景题和检查项后，再考虑开户动作。</p>
+            </article>
+            <div class="check-list" id="checkList"></div>
+          </div>
+        </section>
+
+        <section class="section sources" id="sources" aria-labelledby="sourceTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Sources</p>
+              <h2 id="sourceTitle">来源与边界</h2>
+            </div>
+            <p>资料更新检查日：2026-06-26。开户、费用、税务和交易规则以官方最新页面为准。</p>
+          </div>
+          <div class="source-grid" id="sourceGrid"></div>
+          <p class="disclaimer">
+            本站只做教育和模拟训练，不提供个股推荐、收益承诺、税务意见或法律意见。涉及真实开户、跨境汇款、税务身份和遗产税时，请以券商、监管机构和专业顾问意见为准。
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
