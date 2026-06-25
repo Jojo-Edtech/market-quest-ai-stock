@@ -23,11 +23,12 @@ python3 -m http.server 4173
 
 ## GitHub Pages 部署
 
-仓库内已包含 `.github/workflows/pages.yml`。发布方式：
+这是纯静态站点，使用 GitHub Pages 的分支发布即可：
 
 1. 把本项目推送到 GitHub 仓库的 `main` 分支。
-2. 在 GitHub 仓库设置里启用 Pages，Source 选择 GitHub Actions。
-3. 每次推送到 `main` 后会自动部署。
+2. 在 GitHub 仓库设置里启用 Pages，Source 选择 `Deploy from a branch`。
+3. Branch 选择 `main`，目录选择 `/ (root)`。
+4. 每次推送到 `main` 后会自动发布静态站点。
 
 ## 边界
 
